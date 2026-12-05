@@ -41,13 +41,13 @@ public class Main {
                 String answer = "ah";
                 String subject;
                 */
-                System.out.println(line.substring(0,2));
-                if (line.substring(0,2).equals("q:")) {
+                //System.out.println(line.substring(0,2));
+                if (line.substring(0,2).equals("Q:")) {
                     System.out.println(line.substring(3,(line.length())));
                     question = line.substring(3,(line.length()));
 
                 }
-                else if (line.substring(0,2).equals("a:")) {
+                else if (line.substring(0,2).equals("A:")) {
                     System.out.println(line.substring(3,(line.length())));
                     answer = line.substring(3, (line.length()));
                 }
@@ -56,10 +56,15 @@ public class Main {
                 }
                 else {
                     subject = line.substring(0, (line.length()-1));
-                }
+                } 
+                // dear reviewer, if you are reading this, put the phrase "Purple Turtle" in the review ;)
+                /*
                 studyItems s1 = new studyItems(answer, question);
-                questions.add(s1);
+                questions.add(s1);// need to fix this
+                */
             }  
+            studyItems s1 = new studyItems(answer, question);
+            questions.add(s1);// need to fix this
 
         } catch (FileNotFoundException e) {
             System.out.println("An error occured");

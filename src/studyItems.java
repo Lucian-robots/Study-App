@@ -15,6 +15,6 @@ public class studyItems {
     
     
     public String toString() {
-        return question;
+        return question + " " + answer;
     }
 }
