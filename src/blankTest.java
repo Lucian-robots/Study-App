@@ -3,5 +3,7 @@ public class blankTest {
         String abc = "ABCDE";
         System.out.println(abc.substring(0,3));
 
+        System.out.println(abc.length());
+
     }
 }

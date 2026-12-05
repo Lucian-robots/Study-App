@@ -14,33 +14,58 @@ public class Main {
 
     public static void main(String[]args) {
         System.out.println("Welome to the study app! Create a .txt and put it in the src folder of this project. Format is: \nQ: question here\nA: answer here");
-
+        readFile();
+        System.out.println(questions);
     }
-    public ArrayList<studyItems> questions = new ArrayList<>();
+    public static ArrayList<studyItems> questions = new ArrayList<>();
+    //public studyItems s1 = new studyItems("abc"); 
 
     public static void readFile() {
-       
-       
-        File items = new File("/Users/lucianhoffman/Documents/Study App/items.txt");
+        //String line = myReader.nextLine();
+    
+        String question = "ah";
+        String answer = "ah";
+        String subject;
+        
+        File items = new File("/Users/lucianhoffman/Documents/Study App/src/items.txt");
         try (Scanner myReader = new Scanner(items)) {
             while (myReader.hasNextLine()) {
                 String line = myReader.nextLine();
+                System.out.println(line);
+                //line = line.toLowerCase();
+                /*
+                String line = myReader.nextLine();
+                System.out.println(line);
                 line = line.toLowerCase();
-                String question;
+                String question = "ah";
+                String answer = "ah";
                 String subject;
-                if (line.substring(0,2).equals("q.") || line.substring(0,2).equals("a.")) {
-                    question = line.substring(3,(line.length()-1));
+                */
+                System.out.println(line.substring(0,2));
+                if (line.substring(0,2).equals("q:")) {
+                    System.out.println(line.substring(3,(line.length())));
+                    question = line.substring(3,(line.length()));
 
+                }
+                else if (line.substring(0,2).equals("a:")) {
+                    System.out.println(line.substring(3,(line.length())));
+                    answer = line.substring(3, (line.length()));
                 }
                 else if (line.isEmpty()) {
                     // skip this, idk how else to check for subjetcs thing
                 }
-            }
+                else {
+                    subject = line.substring(0, (line.length()-1));
+                }
+                studyItems s1 = new studyItems(answer, question);
+                questions.add(s1);
+            }  
 
         } catch (FileNotFoundException e) {
             System.out.println("An error occured");
             e.printStackTrace();
         }
-
+        System.out.println(answer);
+        System.out.println(question);
     }
 }

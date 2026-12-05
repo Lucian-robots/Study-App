@@ -1,9 +1,20 @@
 public class studyItems {
     public String question;
-    public int itemNumber;
+    public String answer;
 
-    public void studyItems(int tempNum, String tempQuestion) {
+    public studyItems(String tempAnswer, String tempQuestion) {
         this.question = tempQuestion;
-        this.itemNumber = tempNum;
+        this.answer = tempAnswer;
+    }
+    public String getQuestion() {
+        return question;
+    }
+    public String getAnswer() {
+        return answer;
+    }
+    
+    
+    public String toString() {
+        return question;
     }
 }
