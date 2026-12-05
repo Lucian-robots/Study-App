@@ -1,6 +1,7 @@
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Scanner;
 
 
@@ -95,7 +96,7 @@ public class Main {
             questionAnswerSubject();
         }
         else if (input == 2) {
-
+            
         }
         
     }
@@ -128,11 +129,35 @@ public class Main {
 
     // also track the subject frfr
     public static void questionsAnswer() {
+        Scanner scanner = new Scanner(System.in);
+        ArrayList<studyItems> quick = questions;
+        ArrayList<studyItems> questionsRight;
+        Collections.shuffle(quick); 
+        String answer = "";
+        int max = 0;
         int total;
         int correct;
         int wrong;
         String currentSubject;
-        Scanner scanner = new Scanner(System.in);
+        //Scanner scanner = new Scanner(System.in); 
+
+        System.out.println("Do you want to endlessly answer questions or enter the amount? 1. Endless, 2. Enter number of questions");
+        int choice = scanner.nextInt();
+        if (choice == 1) {
+            while (!(answer.equals("-1"))) { 
+                System.out.println();
+            }
+        }
+        else if (choice == 2) {
+            System.out.println("Enter the amount of questions here: ");
+            int numQues = scanner.nextInt();
+            for (int i = 0; i < numQues; i++) {
+
+            }
+        }
+        else {
+
+        }
     }
 
     // make answers lowercase and trim them so no .equals() bugs
