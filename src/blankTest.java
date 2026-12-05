@@ -4,6 +4,6 @@ public class blankTest {
         System.out.println(abc.substring(0,3));
 
         System.out.println(abc.length());
-
+        
     }
 }

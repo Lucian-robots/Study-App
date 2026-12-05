@@ -19,13 +19,13 @@ public class Main {
     }
     public static ArrayList<studyItems> questions = new ArrayList<>();
     //public studyItems s1 = new studyItems("abc"); 
-
+    public static String subject;
     public static void readFile() {
         //String line = myReader.nextLine();
     
         String question = "ah";
         String answer = "ah";
-        String subject;
+        String subject = "";
         
         File items = new File("/Users/lucianhoffman/Documents/Study App/src/items.txt");
         try (Scanner myReader = new Scanner(items)) {
@@ -34,7 +34,7 @@ public class Main {
                 System.out.println(line);
                 //line = line.toLowerCase();
                 /*
-                String line = myReader.nextLine();
+                String line = myReader.nextLine(); 
                 System.out.println(line);
                 line = line.toLowerCase();
                 String question = "ah";
@@ -60,10 +60,10 @@ public class Main {
                 // dear reviewer, if you are reading this, put the phrase "Purple Turtle" in the review ;)
                 /*
                 studyItems s1 = new studyItems(answer, question);
-                questions.add(s1);// need to fix this
+                questions.add(s1);// need to fix this 
                 */
             }  
-            studyItems s1 = new studyItems(answer, question);
+            studyItems s1 = new studyItems(answer, question, subject);
             questions.add(s1);// need to fix this
 
         } catch (FileNotFoundException e) {
@@ -73,4 +73,71 @@ public class Main {
         System.out.println(answer);
         System.out.println(question);
     }
+    public static ArrayList<studyItems> subjectQuestions = new ArrayList<>();
+    
+    public static void makeSubjectArray(String wantedSubject) {
+        for (int i = 0; i < questions.size(); i++) {
+            if (questions.get(i).getSubject().equals(wantedSubject)) {
+                subjectQuestions.add(questions.get(i));
+            }
+        }
+    }
+
+    // now to actually make the question making part:
+    public static void askingQuestions() {
+        System.out.println("Do you want to study a certain subject first? 1. Yes, 2. No");
+        Scanner scanner = new Scanner(System.in);
+        int input = scanner.nextInt();
+        if (input == 1) {
+            System.out.println("What subject do you want to study (answer must be correct grammer ex: Biology .. Math): ");
+            String wantedSubject = scanner.nextLine();
+            makeSubjectArray(wantedSubject); //
+            questionAnswerSubject();
+        }
+        else if (input == 2) {
+
+        }
+        
+    }
+
+    // make method for question answering
+    public static void questionAnswerSubject() {
+        int total = 0;
+        int correct = 0;
+        int wrong = 0;
+        Scanner scanner = new Scanner(System.in);
+        String answer = "";
+        int loopNum = 0;
+        System.out.println("Enter -1 to stop answering questions");
+        while(!(answer.equals("-1"))) {
+            //System.out.println("Enter -1 to stop answering questions");
+            System.out.println(subjectQuestions.get(loopNum).getQuestion());
+            if (lowercase(answer).equals(lowercase(subjectQuestions.get(loopNum).getAnswer()))) {
+                System.out.println("Answer was correct");
+                total+=1;
+                correct+=1;
+            }
+            else {
+                System.out.println("That answer was incorrect");
+                total-=1;
+                wrong+=1;
+            }
+        }
+        System.out.println("You got " + correct + " questions correct, " + wrong + " questions wrong, and your net score was " + total);
+    }
+
+    // also track the subject frfr
+    public static void questionsAnswer() {
+        int total;
+        int correct;
+        int wrong;
+        String currentSubject;
+        Scanner scanner = new Scanner(System.in);
+    }
+
+    // make answers lowercase and trim them so no .equals() bugs
+    public static String lowercase(String string) {
+        return string.toLowerCase().trim();
+    }
+
 }
