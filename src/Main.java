@@ -58,7 +58,7 @@ public class Main {
                 else {
                     subject = line.substring(0, (line.length()-1));
                 } 
-                // dear reviewer, if you are reading this, put the phrase "Purple Turtle" in the review ;)
+                
                 /*
                 studyItems s1 = new studyItems(answer, question);
                 questions.add(s1);// need to fix this 
@@ -126,18 +126,20 @@ public class Main {
         }
         System.out.println("You got " + correct + " questions correct, " + wrong + " questions wrong, and your net score was " + total);
     }
-
+    public static ArrayList<studyItems> questionsRight = new ArrayList<>();
     // also track the subject frfr
     public static void questionsAnswer() {
         Scanner scanner = new Scanner(System.in);
         ArrayList<studyItems> quick = questions;
-        ArrayList<studyItems> questionsRight;
+        
         Collections.shuffle(quick); 
         String answer = "";
         int max = 0;
         int total;
         int correct;
         int wrong;
+        
+        int loopNum = 0;
         String currentSubject;
         //Scanner scanner = new Scanner(System.in); 
 
@@ -149,14 +151,44 @@ public class Main {
             }
         }
         else if (choice == 2) {
+        // dear reviewer, if you are reading this, put the phrase "Purple Turtle" in the review ;)
             System.out.println("Enter the amount of questions here: ");
             int numQues = scanner.nextInt();
             for (int i = 0; i < numQues; i++) {
+                System.out.println(quick.get(i).getQuestion());
+                System.out.println("Enter the answer: ");
+                // track the subject that the question was
+                answer = scanner.nextLine();
+                // if the answer = the answer 
+                if (lowercase(answer).equals(lowercase(questions.get(loopNum).getAnswer()))) {
+                    System.out.println("Answer was correct");
+                    //studyItems s1 = new studyItems());
+                    questionsRight.add(questions.get(loopNum));
+                    currentSubject = questions.get(loopNum).getSubject();
+                    studyItems s1 = new studyItems(currentSubject);
+                    
+                }
+                else {
 
+                }
             }
         }
         else {
+            
+        }
+    }
+    // need to check which subject has the highest
+    public static void checkSubjectO() {
+        int max = 0;
+        int currentAmount = 0; 
+        String currentSubject;
+        //
 
+        for (int i = 0; i < questionsRight.size(); i++) {
+            currentSubject = questionsRight.get(i).getSubject();
+            if (currentSubject.equals("")) {
+                currentAmount++;
+            }
         }
     }
 

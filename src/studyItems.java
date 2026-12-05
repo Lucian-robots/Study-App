@@ -15,6 +15,9 @@ public class studyItems {
         this.subjectTimes = subject;
         this.times = occurences;
     }
+    public studyItems(String tempSubject) {
+        subjectTimes = tempSubject;
+    }
     public String getQuestion() {
         return question;
     }
