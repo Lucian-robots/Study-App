@@ -14,7 +14,7 @@ public class Main {
     public static Scanner whyIsScannerDisapperaingWhenIClickCMDSSoNowIHaveToMakeThisSoItDoesntDisapear = new Scanner(System.in);
 
     public static void main(String[]args) {
-        System.out.println("Welome to the study app! Create a .txt and put it in the src folder of this project. Format is: \nQ: question here\nA: answer here");
+        System.out.println("Welome to the study app! Create a .txt and put it in the src folder of this project.\nEXAMPLE:\nBiology\nQ: What is the powerhouse of the cell?\nA: Mitochondria");
         readFile();
         System.out.println(questions);
     }
@@ -89,7 +89,7 @@ public class Main {
         System.out.println("Do you want to study a certain subject first? 1. Yes, 2. No");
         Scanner scanner = new Scanner(System.in);
         int input = scanner.nextInt();
-        if (input == 1) {
+        if (input == 1) { 
             System.out.println("What subject do you want to study (answer must be correct grammer ex: Biology .. Math): ");
             String wantedSubject = scanner.nextLine();
             makeSubjectArray(wantedSubject); //
@@ -108,7 +108,7 @@ public class Main {
         int correct = 0;
         int wrong = 0;
         Scanner scanner = new Scanner(System.in);
-        String answer = "";
+        String answer = ""; 
         int loopNum = 0;
         System.out.println("Enter -1 to stop answering questions");
         while(!(answer.equals("-1"))) {
@@ -149,7 +149,7 @@ public class Main {
 
         System.out.println("Do you want to endlessly answer questions or enter the amount? 1. Endless, 2. Enter number of questions");
         int choice = scanner.nextInt();
-        if (choice == 1) {
+        if (choice == 1) { 
             while (!(answer.equals("-1"))) { 
                 System.out.println("Q: "+quick.get(loopNum).getQuestion());
                 answer = scanner.nextLine();
@@ -185,33 +185,84 @@ public class Main {
                 }
                 else {
 
-                } 
+                }
             } 
         }
         else {
             System.out.println("input was invalid");
-            questionsAnswer();
+            questionsAnswer(); // 
         }
         System.out.println("You got " + correct + " questions correct and " + wrong + " questions wrong ");
     }
 
     // PROB SCRAPPING THIS 
-    /* 
+    
     // need to check which subject has the highest
     public static void checkSubjectO() {
         int max = 0;
-        int currentAmount = 0; 
-        String currentSubject;
-        //
-
+        int min = 0;
+        String Max = "";
+        String Min = "";
+        int currentAmount = 0;
+        int mathCount = 0;
+        int sciCount = 0;
+        int engCount = 0;
+        int hisCount = 0;
+        int errorCount = 0;
+        
+        // check for science, math, english, history
         for (int i = 0; i < questionsRight.size(); i++) {
-            currentSubject = questionsRight.get(i).getSubject();
-            if (currentSubject.equals(questionsRight.get(i).getSubject())) {
-                currentAmount++;
+            //currentSubject = questionsRight.get(i).getSubject();
+            if (lowercase(questionsRight.get(i).getSubject()).equals("math")) {
+                mathCount++;
+            }
+            else if (lowercase(questionsRight.get(i).getSubject()).equals("science")) {
+                sciCount++;
+            }
+            else if (lowercase(questionsRight.get(i).getSubject()).equals("history")) {
+                hisCount++;
+            } 
+            else if (lowercase(questionsRight.get(i).getSubject()).equals("english")) {
+                engCount++; 
+            }
+            else {
+                errorCount++;
             }
         }
+        // check for max count, Math class does this for me! 
+        min = Math.min(Math.min(mathCount, sciCount), Math.min(engCount, hisCount));
+        max = Math.max(Math.max(mathCount, sciCount), Math.max(engCount, hisCount));
+
+        if (mathCount == max) Max = "Math";
+        else if (engCount == max) Max = "English";
+        else if (sciCount == max) Max = "Science";
+        else if (hisCount == max) Max = "History";
+        
+        if (mathCount == min) Min = "Math";
+        else if (engCount == min) Min = "English";
+        else if (sciCount == min) Min = "Science";
+        else if (hisCount == min) Min = "History";
+        
+        System.out.println(Max + " was your strongest subject at " + max + " points and your worst subject is " + Min + " with " + min + " points. Do you want to re-do the " + Min + " questions to get better? 1. Yes, 2. No");
+        Scanner scanner = new Scanner(System.in);
+        int choice = scanner.nextInt();
+        if (choice == 1) {
+            questionAnswerSubject();
+        }
+        else if (choice == 2) {
+            System.out.println("Going back...");
+            //main(String[]args);
+        }
+        else {
+            System.out.println("Invalid input");
+        }
     }
+    
+    // need to make sure the tracking works
+    /*
+    check if the subject exists already, fuck it, make it only 4 subjects now
     */
+
     // make answers lowercase and trim them so no .equals() bugs
     public static String lowercase(String string) {
         return string.toLowerCase().trim();
