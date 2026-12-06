@@ -10,15 +10,31 @@ public class Main {
     public static int correct;
     public static int wrong;
     public static ArrayList<studyItems> questionsNum = new ArrayList<>();
-    // don't mind this
+    // don't mind this, vscode is NOT working
     public static Scanner whyIsScannerDisapperaingWhenIClickCMDSSoNowIHaveToMakeThisSoItDoesntDisapear = new Scanner(System.in);
 
     public static void main(String[]args) {
+        Scanner scanner = new Scanner(System.in);
+        int choice;
         System.out.println("Welome to the study app! Create a .txt and put it in the src folder of this project.\nEXAMPLE:\nBiology\nQ: What is the powerhouse of the cell?\nA: Mitochondria");
-        readFile();
+        //readFile();
         System.out.println(questions);
         System.out.println("Do you want to study the questions in the .txt or make your own? 1. Make your own, 2. Use .txt questions");
-
+        choice = scanner.nextInt();
+        // user makes questions
+        if (choice == 1) {
+            makeQuestions();
+            askingQuestionsDriver();
+        }
+        // use .txt questions
+        else if (choice == 2) {
+            readFile();
+            askingQuestionsDriver();
+        }
+        // no good input
+        else {
+            System.out.println("Invalid input");
+        }
     }
     public static ArrayList<studyItems> questions = new ArrayList<>();
     //public studyItems s1 = new studyItems("abc"); 
@@ -99,25 +115,18 @@ public class Main {
         System.out.println("Next line, you will enter the Subject, then enter the Question, then enter the Answer to the question.");
         while (!(input.equals("-1"))) {
             System.out.println("Enter the subject: ");
-            subject = scanner.nextLine();
+            subject = scanner.nextLine(); // subject shouldn't change but whatever
             System.out.println("Enter the questions Q: ");
-            question = scanner.nextLine();
+            question = scanner.nextLine(); 
             System.out.println("Enter the answer A: ");
             answer = scanner.nextLine();
             // now check make the studyItems object
             studyItems s1 = new studyItems(answer, question, subject);
             questions.add(s1);
             // check input
-            System.out.println("Entering \"0\" will make more questions with the same subject, -1 will exit, and -2 will change subject");
-            if (input.equals("-1")) {
-                break;
-            }
-            else if (input.equals("-2")) {
-
-            }
-            else {
-            
-            }
+            System.out.println("Enter \"-1\" to stop and enter \"0\" to keep going");
+            // was going to do some fancy stuff here, but i lowk can't figure it out without making it super long so ig were sticking with this
+            input = scanner.nextLine();
         }
     }
 
@@ -154,13 +163,14 @@ public class Main {
             questionAnswerSubject(wantedSubject);
             
         }
+        // use the random questionlist
         else if (input == 2) {
-            
+            questionsAnswer();
         }
         
     }
 
-    // make method for question answering
+    // make method for question answering. Make seperate method for Array
     public static void questionAnswerSubject(String subject) {
         makeSubjectArray(subject);
         int total = 0;
@@ -257,7 +267,7 @@ public class Main {
     }
 
     
-    // need to check which subject has the highest
+    // need to check which subject has the highest. Using Math.min and Math.max
     public static void checkSubjectO() {
         int max = 0;
         int min = 0;
@@ -303,7 +313,7 @@ public class Main {
         else if (sciCount == min) Min = "Science";
         else if (hisCount == min) Min = "History";
         
-        System.out.println(Max + " was your strongest subject at " + max + " points and your worst subject is " + Min + " with " + min + " points. Do you want to re-do the " + Min + " questions to get better? 1. Yes, 2. No");
+        System.out.println("Error Count is: " + errorCount + ". " + Max + " was your strongest subject at " + max + " points and your worst subject is " + Min + " with " + min + " points. Do you want to re-do the " + Min + " questions to get better? 1. Yes, 2. No");
         Scanner scanner = new Scanner(System.in);
         int choice = scanner.nextInt();
         if (choice == 1) {
@@ -324,6 +334,4 @@ public class Main {
     public static String lowercase(String string) {
         return string.toLowerCase().trim();
     } 
-    
-
 }

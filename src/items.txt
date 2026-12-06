@@ -3,3 +3,16 @@ Biology
 
 Q: What is the powerhouse of the cell?
 A: Mitochondria
+
+Math
+
+Q: What is the longest side of a right triangle?
+A: Hypotenuse
+
+History
+
+Q: What number POTUS was George Washington
+A: 1
+
+Q: T or F, Abraham Lincoln made the Gettysburg Address
+A: T
