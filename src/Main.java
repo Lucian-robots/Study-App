@@ -2,7 +2,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Scanner;
+import java.util.Scanner; 
 
 
 public class Main {
@@ -17,11 +17,14 @@ public class Main {
         System.out.println("Welome to the study app! Create a .txt and put it in the src folder of this project.\nEXAMPLE:\nBiology\nQ: What is the powerhouse of the cell?\nA: Mitochondria");
         readFile();
         System.out.println(questions);
+        System.out.println("Do you want to study the questions in the .txt or make your own? 1. Make your own, 2. Use .txt questions");
+
     }
     public static ArrayList<studyItems> questions = new ArrayList<>();
     //public studyItems s1 = new studyItems("abc"); 
     public static String subject;
     public static void readFile() {
+        questions.clear();
         //String line = myReader.nextLine();
     
         String question = "ah";
@@ -74,26 +77,81 @@ public class Main {
         System.out.println(answer);
         System.out.println(question);
     }
+    
     public static ArrayList<studyItems> subjectQuestions = new ArrayList<>();
     
     public static void makeSubjectArray(String wantedSubject) {
         for (int i = 0; i < questions.size(); i++) {
             if (questions.get(i).getSubject().equals(wantedSubject)) {
                 subjectQuestions.add(questions.get(i));
+            } 
+        }
+    }
+
+    public static void makeQuestions() {
+        questions.clear();
+        Scanner scanner = new Scanner(System.in);
+        String subject = "";
+        String question = "";
+        String answer = "";
+        String input = "";
+
+        System.out.println("Next line, you will enter the Subject, then enter the Question, then enter the Answer to the question.");
+        while (!(input.equals("-1"))) {
+            System.out.println("Enter the subject: ");
+            subject = scanner.nextLine();
+            System.out.println("Enter the questions Q: ");
+            question = scanner.nextLine();
+            System.out.println("Enter the answer A: ");
+            answer = scanner.nextLine();
+            // now check make the studyItems object
+            studyItems s1 = new studyItems(answer, question, subject);
+            questions.add(s1);
+            // check input
+            System.out.println("Entering \"0\" will make more questions with the same subject, -1 will exit, and -2 will change subject");
+            if (input.equals("-1")) {
+                break;
+            }
+            else if (input.equals("-2")) {
+
+            }
+            else {
+            
             }
         }
     }
 
+
     // now to actually make the question making part:
-    public static void askingQuestions() {
+    public static void askingQuestionsDriver() {
+        String wantedSubject = "";
         System.out.println("Do you want to study a certain subject first? 1. Yes, 2. No");
         Scanner scanner = new Scanner(System.in);
         int input = scanner.nextInt();
         if (input == 1) { 
-            System.out.println("What subject do you want to study (answer must be correct grammer ex: Biology .. Math): ");
-            String wantedSubject = scanner.nextLine();
-            makeSubjectArray(wantedSubject); //
-            questionAnswerSubject();
+            System.out.println("What subject do you want to study? 1. Science, 2. Math, 3. English, 4. History ");
+            int choice = scanner.nextInt();
+            // reminder to learn switch statements bc vscode keeps giving me warnings for if, if-else, else statements
+            if (choice == 1) {
+                wantedSubject = "Science";
+            }
+            else if (choice == 2) {
+                wantedSubject = "Math";
+            }
+            else if (choice == 3) {
+                wantedSubject = "English";
+            }
+            else if (choice == 4) { 
+                wantedSubject = "History"; 
+            }
+            else {
+                System.out.println("Input was invalid, restarting...");
+                askingQuestionsDriver();
+            }
+            // use the selected subject to call the method
+            //String wantedSubject = scanner.nextLine();
+            //makeSubjectArray(wantedSubject);
+            questionAnswerSubject(wantedSubject);
             
         }
         else if (input == 2) {
@@ -103,7 +161,8 @@ public class Main {
     }
 
     // make method for question answering
-    public static void questionAnswerSubject() {
+    public static void questionAnswerSubject(String subject) {
+        makeSubjectArray(subject);
         int total = 0;
         int correct = 0;
         int wrong = 0;
@@ -131,6 +190,7 @@ public class Main {
 
 
     public static ArrayList<studyItems> questionsRight = new ArrayList<>();
+    
     // also track the subject frfr
     public static void questionsAnswer() {
         Scanner scanner = new Scanner(System.in);
@@ -193,9 +253,9 @@ public class Main {
             questionsAnswer(); // 
         }
         System.out.println("You got " + correct + " questions correct and " + wrong + " questions wrong ");
+        checkSubjectO();
     }
 
-    // PROB SCRAPPING THIS 
     
     // need to check which subject has the highest
     public static void checkSubjectO() {
@@ -247,8 +307,9 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         int choice = scanner.nextInt();
         if (choice == 1) {
-            questionAnswerSubject();
-        }
+            questionAnswerSubject(Min);
+            // go to the subject based one
+        } 
         else if (choice == 2) {
             System.out.println("Going back...");
             //main(String[]args);
@@ -258,10 +319,6 @@ public class Main {
         }
     }
     
-    // need to make sure the tracking works
-    /*
-    check if the subject exists already, fuck it, make it only 4 subjects now
-    */
 
     // make answers lowercase and trim them so no .equals() bugs
     public static String lowercase(String string) {
