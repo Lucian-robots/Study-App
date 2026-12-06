@@ -18,7 +18,7 @@ public class Main {
         int choice;
         System.out.println("Welome to the study app! Create a .txt and put it in the src folder of this project.\nEXAMPLE:\nBiology\nQ: What is the powerhouse of the cell?\nA: Mitochondria");
         //readFile();
-        System.out.println(questions);
+        //System.out.println(questions);
         System.out.println("Do you want to study the questions in the .txt or make your own? 1. Make your own, 2. Use .txt questions");
         choice = scanner.nextInt();
         // user makes questions
@@ -30,12 +30,14 @@ public class Main {
         else if (choice == 2) {
             readFile();
             askingQuestionsDriver();
+            System.out.println("Closing app");
         }
         // no good input
         else {
             System.out.println("Invalid input");
         }
     }
+
     public static ArrayList<studyItems> questions = new ArrayList<>();
     //public studyItems s1 = new studyItems("abc"); 
     public static String subject;
@@ -51,7 +53,7 @@ public class Main {
         try (Scanner myReader = new Scanner(items)) {
             while (myReader.hasNextLine()) {
                 String line = myReader.nextLine();
-                System.out.println(line);
+                //System.out.println(line);
                 //line = line.toLowerCase();
                 /*
                 String line = myReader.nextLine(); 
@@ -66,32 +68,35 @@ public class Main {
                 
                 }
                 else if (line.substring(0,2).equals("Q:")) {
-                    System.out.println(line.substring(3,(line.length())));
+                    //System.out.println(line.substring(3,(line.length())));
                     question = line.substring(3,(line.length()));
 
                 }
                 else if (line.substring(0,2).equals("A:")) {
-                    System.out.println(line.substring(3,(line.length())));
+                    //System.out.println(line.substring(3,(line.length())));
                     answer = line.substring(3, (line.length()));
+                    if (question != null) {
+                        studyItems s1 = new studyItems(answer, question, subject);
+                        questions.add(s1);// need to fix this 
+                    }
+                    question = null;
+                    answer = null;
                 }
                 else {
-                    subject = line.substring(0, (line.length()-1));
-                } 
-                
-                /*
-                studyItems s1 = new studyItems(answer, question);
-                questions.add(s1);// need to fix this 
-                */
-            }  
+                    subject = line.substring(0, line.length());
+                }
+            }
+            /* 
             studyItems s1 = new studyItems(answer, question, subject);
             questions.add(s1);// need to fix this
+            */
 
         } catch (FileNotFoundException e) {
             System.out.println("An error occured");
             e.printStackTrace();
         }
-        System.out.println(answer);
-        System.out.println(question);
+        //System.out.println(answer);
+        //System.out.println(question);
     }
     
     public static ArrayList<studyItems> subjectQuestions = new ArrayList<>();
@@ -114,11 +119,11 @@ public class Main {
 
         System.out.println("Next line, you will enter the Subject, then enter the Question, then enter the Answer to the question.");
         while (!(input.equals("-1"))) {
-            System.out.println("Enter the subject: ");
+            System.out.print("Enter the subject: ");
             subject = scanner.nextLine(); // subject shouldn't change but whatever
-            System.out.println("Enter the questions Q: ");
+            System.out.print("Enter the questions Q: ");
             question = scanner.nextLine(); 
-            System.out.println("Enter the answer A: ");
+            System.out.print("\nEnter the answer A: ");
             answer = scanner.nextLine();
             // now check make the studyItems object
             studyItems s1 = new studyItems(answer, question, subject);
@@ -137,7 +142,7 @@ public class Main {
         System.out.println("Do you want to study a certain subject first? 1. Yes, 2. No");
         Scanner scanner = new Scanner(System.in);
         int input = scanner.nextInt();
-        if (input == 1) { 
+        if (input == 1) {
             System.out.println("What subject do you want to study? 1. Science, 2. Math, 3. English, 4. History ");
             int choice = scanner.nextInt();
             // reminder to learn switch statements bc vscode keeps giving me warnings for if, if-else, else statements
@@ -173,9 +178,11 @@ public class Main {
     // make method for question answering. Make seperate method for Array
     public static void questionAnswerSubject(String subject) {
         makeSubjectArray(subject);
+        Collections.shuffle(subjectQuestions);
         int total = 0;
         int correct = 0;
         int wrong = 0;
+        // scanner
         Scanner scanner = new Scanner(System.in);
         String answer = ""; 
         int loopNum = 0;
@@ -183,16 +190,21 @@ public class Main {
         while(!(answer.equals("-1"))) {
             //System.out.println("Enter -1 to stop answering questions");
             System.out.println(subjectQuestions.get(loopNum).getQuestion());
+            answer = scanner.nextLine();
             if (lowercase(answer).equals(lowercase(subjectQuestions.get(loopNum).getAnswer()))) {
+                questionsRight.add(subjectQuestions.get(loopNum));
                 System.out.println("Answer was correct");
                 total+=1;
                 correct+=1;
-
             }
             else {
                 System.out.println("That answer was incorrect");
                 total-=1;
                 wrong+=1;
+            }
+            if (loopNum == subjectQuestions.size()) {
+                Collections.shuffle(subjectQuestions);
+                loopNum = 0;
             }
         }
         System.out.println("You got " + correct + " questions correct, " + wrong + " questions wrong, and your net score was " + total);
@@ -212,27 +224,36 @@ public class Main {
         int total;
         int correct = 0;
         int wrong = 0;
-        
+         
         int loopNum = 0;
         String currentSubject;
         //Scanner scanner = new Scanner(System.in); 
 
-        System.out.println("Do you want to endlessly answer questions or enter the amount? 1. Endless, 2. Enter number of questions");
+        System.out.println("Do you want to endlessly answer questions or enter the amount? (there are "+quick.size()+" questions in the array) 1. Endless, 2. Enter number of questions, or 3. Look at the questions");
         int choice = scanner.nextInt();
         if (choice == 1) { 
             while (!(answer.equals("-1"))) { 
+                scanner.nextLine();
+                // ERROR HERE, it should be looping here. problem with loopnum?
                 System.out.println("Q: "+quick.get(loopNum).getQuestion());
                 answer = scanner.nextLine();
                 if (lowercase(answer).equals(lowercase(quick.get(loopNum).getAnswer()))) {
-                    System.out.println("That answer was correct!");
+                    System.out.println("That answer was correct! Press enter");
+                    questionsRight.add(quick.get(loopNum));
                     correct+=1;
                 }
+                else if (answer.equals("-1")) {
+                    // no
+                }
                 else {
-                    System.out.println("Incorrect, the answer was: " + quick.get(loopNum).getAnswer());
+                    System.out.println("Incorrect, the answer was: " + quick.get(loopNum).getAnswer() + ". Press enter");
                     wrong+=1;
                 }
-
                 loopNum++;
+                if (loopNum == quick.size()) {
+                    Collections.shuffle(quick);
+                    loopNum = 0;
+                }
             }
         }
         else if (choice == 2) {
@@ -246,21 +267,25 @@ public class Main {
                 answer = scanner.nextLine();
                 // if the answer = the answer 
                 if (lowercase(answer).equals(lowercase(questions.get(loopNum).getAnswer()))) {
-                    System.out.println("Answer was correct");
+                    System.out.println("Answer was correct"); 
                     //studyItems s1 = new studyItems());
                     questionsRight.add(questions.get(loopNum));
                     currentSubject = questions.get(loopNum).getSubject();
                     studyItems s1 = new studyItems(currentSubject);
-                    
                 }
                 else {
-
+                    System.out.println("Answer was incorrect");
                 }
             } 
         }
-        else {
+        else if (choice == 3) {
+            System.out.println(quick);
+            System.out.println("Restarting app");
+            questionsAnswer();
+        }
+        else { 
             System.out.println("input was invalid");
-            questionsAnswer(); // 
+            questionsAnswer();
         }
         System.out.println("You got " + correct + " questions correct and " + wrong + " questions wrong ");
         checkSubjectO();
@@ -273,7 +298,6 @@ public class Main {
         int min = 0;
         String Max = "";
         String Min = "";
-        int currentAmount = 0;
         int mathCount = 0;
         int sciCount = 0;
         int engCount = 0;
@@ -317,7 +341,13 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         int choice = scanner.nextInt();
         if (choice == 1) {
-            questionAnswerSubject(Min);
+            // trying to fix the problem with arraylist index 0 error 
+            if (min == 0) {
+                questionAnswerSubject(Max);
+            } 
+            else {
+                questionAnswerSubject(Min);
+            }
             // go to the subject based one
         } 
         else if (choice == 2) {
@@ -335,3 +365,4 @@ public class Main {
         return string.toLowerCase().trim();
     } 
 }
+ 

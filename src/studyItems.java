@@ -37,7 +37,7 @@ public class studyItems {
     @Override
     public String toString() {
         if (times <= 0) {    
-            return question + " " + answer + " " + subject;
+            return "Q: "+ question + " A: " + answer + " Subject:" + subject;
         }
         else {
             return times + subjectTimes;
