@@ -43,7 +43,10 @@ public class Main {
                 String subject;
                 */
                 //System.out.println(line.substring(0,2));
-                if (line.substring(0,2).equals("Q:")) {
+                if (line.isEmpty()) { 
+                
+                }
+                else if (line.substring(0,2).equals("Q:")) {
                     System.out.println(line.substring(3,(line.length())));
                     question = line.substring(3,(line.length()));
 
@@ -51,9 +54,6 @@ public class Main {
                 else if (line.substring(0,2).equals("A:")) {
                     System.out.println(line.substring(3,(line.length())));
                     answer = line.substring(3, (line.length()));
-                }
-                else if (line.isEmpty()) {
-                    // skip this, idk how else to check for subjetcs thing
                 }
                 else {
                     subject = line.substring(0, (line.length()-1));
@@ -94,6 +94,7 @@ public class Main {
             String wantedSubject = scanner.nextLine();
             makeSubjectArray(wantedSubject); //
             questionAnswerSubject();
+            
         }
         else if (input == 2) {
             
@@ -117,6 +118,7 @@ public class Main {
                 System.out.println("Answer was correct");
                 total+=1;
                 correct+=1;
+
             }
             else {
                 System.out.println("That answer was incorrect");
@@ -126,6 +128,8 @@ public class Main {
         }
         System.out.println("You got " + correct + " questions correct, " + wrong + " questions wrong, and your net score was " + total);
     }
+
+
     public static ArrayList<studyItems> questionsRight = new ArrayList<>();
     // also track the subject frfr
     public static void questionsAnswer() {
@@ -136,8 +140,8 @@ public class Main {
         String answer = "";
         int max = 0;
         int total;
-        int correct;
-        int wrong;
+        int correct = 0;
+        int wrong = 0;
         
         int loopNum = 0;
         String currentSubject;
@@ -147,7 +151,18 @@ public class Main {
         int choice = scanner.nextInt();
         if (choice == 1) {
             while (!(answer.equals("-1"))) { 
-                System.out.println();
+                System.out.println("Q: "+quick.get(loopNum).getQuestion());
+                answer = scanner.nextLine();
+                if (lowercase(answer).equals(lowercase(quick.get(loopNum).getAnswer()))) {
+                    System.out.println("That answer was correct!");
+                    correct+=1;
+                }
+                else {
+                    System.out.println("Incorrect, the answer was: " + quick.get(loopNum).getAnswer());
+                    wrong+=1;
+                }
+
+                loopNum++;
             }
         }
         else if (choice == 2) {
@@ -170,13 +185,18 @@ public class Main {
                 }
                 else {
 
-                }
-            }
+                } 
+            } 
         }
         else {
-            
+            System.out.println("input was invalid");
+            questionsAnswer();
         }
+        System.out.println("You got " + correct + " questions correct and " + wrong + " questions wrong ");
     }
+
+    // PROB SCRAPPING THIS 
+    /* 
     // need to check which subject has the highest
     public static void checkSubjectO() {
         int max = 0;
@@ -186,15 +206,16 @@ public class Main {
 
         for (int i = 0; i < questionsRight.size(); i++) {
             currentSubject = questionsRight.get(i).getSubject();
-            if (currentSubject.equals("")) {
+            if (currentSubject.equals(questionsRight.get(i).getSubject())) {
                 currentAmount++;
             }
         }
     }
-
+    */
     // make answers lowercase and trim them so no .equals() bugs
     public static String lowercase(String string) {
         return string.toLowerCase().trim();
-    }
+    } 
+    
 
 }
