@@ -1,18 +1,28 @@
-## Getting Started
+# Study App
+Made this for terra. 
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+The .txt in the src folder has the questions and subjects in it. You can make questions from Science, English, Math, and History. Instructions for the .txt are in the release, and it shows how to lay them out when you run the thing.
+idk what else to put here xd<img width="1215" height="376" alt="Screenshot 2026-12-07 at 6 57 55 PM" src="https://github.com/user-attachments/assets/41ff9222-822e-4790-a392-9c5e75de701e" />
 
-## Folder Structure
 
-The workspace contains two folders by default, where:
+## Download and run on macOS
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+1. Download `StudyApp-macOS.zip` from the GitHub Releases section.
+2. Unzip the download.
+3. Keep `StudyApp.app`, `Run-StudyApp.command`, and `items.txt` together in the same folder.
+4. Double-click `Run-StudyApp.command` to launch the app.
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+Java does not need to be installed to run the packaged app.
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+If macOS blocks the launcher the first time, right-click `Run-StudyApp.command`, choose **Open**, then confirm.
+You may also have to go into settings and security to open it.
 
-## Dependency Management
+## Source files
 
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+The Java source files and data file are in `src/`:
+
+- `Main.java` — application entry point
+- `studyItems.java` — study item class
+- `items.txt` — file for questions used by the app
+
+## You do NOT need java installed to run, unpack the zip, and run the .command
